@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLAME Protocol - Institutional Settlement Infrastructure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            border-bottom: 4px solid #c9a55c;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .deployment {
+            font-size: 0.95rem;
+            color: #c9a55c;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .notice-bar {
+            background: #c9a55c;
+            color: #000;
+            padding: 1.2rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 2px solid #b08d3c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .executive-summary {
+            background: #f8f9fa;
+            border-left: 6px solid #2c5364;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .executive-summary h2 {
+            color: #0f2027;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .executive-summary p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .section {
+            margin: 3rem 0;
+            padding: 2rem 0;
+        }
+
+        .section h2 {
+            color: #0f2027;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #c9a55c;
+            padding-bottom: 0.5rem;
+        }
+
+        .section h3 {
+            color: #203a43;
+            font-size: 1.4rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .section p, .section li {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .comparison-table th {
+            background: #2c5364;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #c9a55c;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .comparison-table tr:hover {
+            background: #e8f4f8;
+        }
+
+        .legal-framework {
+            background: #fff9e6;
+            border: 2px solid #c9a55c;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .legal-framework h3 {
+            color: #0f2027;
+            margin-bottom: 1rem;
+        }
+
+        .legal-framework ul {
+            list-style-position: inside;
+            margin-left: 1rem;
+        }
+
+        .legal-framework li {
+            margin-bottom: 0.8rem;
+        }
+
+        .download-section {
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: white;
+            padding: 3rem;
+            text-align: center;
+            margin: 3rem 0;
+            border-radius: 8px;
+        }
+
+        .download-button {
+            display: inline-block;
+            background: #c9a55c;
+            color: #000;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .download-button:hover {
+            background: #b08d3c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(201, 165, 92, 0.4);
+        }
+
+        .code-block {
+            background: #1a1a1a;
+            color: #f0f0f0;
+            padding: 1.5rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .highlight-box {
+            background: #e8f4f8;
+            border-left: 4px solid #2c5364;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box strong {
+            color: #0f2027;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #0f2027;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer {
+            background: #0f2027;
+            color: #e0e0e0;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+        }
+
+        ol, ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>FLAME PROTOCOL</h1>
+    <div class="subtitle">Deterministic Identity, Custody, Value, and Verification</div>
+    <div class="subtitle" style="font-size: 1.1rem; margin-top: 0.5rem;">Foundational Rebuild of Financial Architecture Using Sealed Entropy and UID Derivation</div>
+    <div class="deployment">Ethereum Mainnet Deployment | October 15, 2025</div>
+</div>
+
+<div class="notice-bar">
+    ⚠️ INSTITUTIONAL INFRASTRUCTURE ONLY — AEON Core Tokens are NON-INVESTABLE settlement instruments reserved exclusively for licensed financial institutions via sovereign-mandated issuance. NOT available for public purchase, retail investment, or speculative trading.
+</div>
+
+<div class="container">
+
+    <div class="executive-summary">
+        <h2>Executive Summary for Banking Leadership</h2>
+        <p>The FLAME Protocol represents a complete architectural replacement of legacy financial settlement infrastructure. Rather than relying on institutional authority for identity, value, custody, and verification, FLAME derives these properties deterministically from sealed entropy and cryptographic proofs.</p>
+        <p style="margin-top: 1rem;"><strong>Critical Understanding:</strong> This is not a cryptocurrency or speculative token. The AEON Core Token is a legally compliant settlement instrument governed by UCC Article 8, UCC Article 12, and UK Electronic Trade Documents Act 2023. Settlement finality occurs upon blockchain transfer registration—no subsequent "funds release" mechanism exists or is required.</p>
+    </div>
+
+    <div class="section">
+        <h2>Settlement Finality: Legal Framework for Treasury Operations</h2>
+        
+        <div class="legal-framework">
+            <h3>United States Legal Position (UCC Framework)</h3>
+            <ul>
+                <li><strong>UCC Article 8 §8-102(a)(15):</strong> ERC-721 lien instruments are classified as "uncertificated securities"</li>
+                <li><strong>UCC §8-501(b):</strong> Settlement occurs upon transfer registration on the authoritative ledger (blockchain)</li>
+                <li><strong>UCC Article 12:</strong> Digital assets recognized as "controllable electronic records" (CER)</li>
+                <li><strong>Settlement Mechanism:</strong> Transfer of entitlement, NOT funds transfer under UCC Article 4A</li>
+            </ul>
+        </div>
+
+        <div class="legal-framework" style="background: #f0f8ff; border-color: #2c5364;">
+            <h3>United Kingdom Legal Position</h3>
+            <ul>
+                <li><strong>Financial Services and Markets Act 2000 (FSMA):</strong> Treatment of digital securities</li>
+                <li><strong>UK Electronic Trade Documents Act 2023:</strong> Legal recognition of digitised titles and transferable records</li>
+                <li><strong>Financial Collateral Arrangements Regulations 2003 (FCAR):</strong> Recognition of security interests and book-entry transfers as final settlement</li>
+                <li><strong>Bank of England RTGS/CHAPS Principles:</strong> Settlement finality upon transfer in designated settlement system</li>
+                <li><strong>Common Law Principles:</strong> Assignment and choses in action—transfer of intangible rights by ledger registration</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box">
+            <strong>Critical Operational Clarification:</strong>
+            When your institution receives notice of an ERC-721 lien instrument transfer, there is NO "release funds" button or secondary authorization required from the originator. Settlement is already legally final. The receiving bank's obligation under UCC §8-508 and UK FCAR 2003 is to recognize the completed transfer and credit the beneficiary's account accordingly.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Foundation-to-Foundation Mapping: Legacy vs. Cryptographic Architecture</h2>
+        <p>The following table provides the complete mapping between legacy financial assumptions and deterministic cryptographic replacements:</p>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Invariant</th>
+                    <th>Legacy Assumption</th>
+                    <th>Failure Mode</th>
+                    <th>Cryptographic Replacement</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Identity</strong></td>
+                    <td>Administrative assignment by institution</td>
+                    <td>Administrative identity can be rewritten without proof of original state</td>
+                    <td>Sealed-entropy derivation producing UID.final that cannot be reassigned, rewritten, forked, or administratively overridden</td>
+                </tr>
+                <tr>
+                    <td><strong>Value</strong></td>
+                    <td>Value defined by ledger entries representing institutional promises</td>
+                    <td>Ledger entries lack intrinsic cryptographic binding to underlying collateral or provenance</td>
+                    <td>Value defined by deterministic proofs tied to sealed entropy, collateral hashes, and immutable state chains</td>
+                </tr>
+                <tr>
+                    <td><strong>Custody</strong></td>
+                    <td>Custody equivalent to account control</td>
+                    <td>Account control is only an administrative pointer and proves nothing about cryptographic possession</td>
+                    <td>Mathematically enforceable possession defined by key-material control and deterministic signature capability</td>
+                </tr>
+                <tr>
+                    <td><strong>Verification</strong></td>
+                    <td>Verification is institutional reconciliation of internal records</td>
+                    <td>Reconciliation verifies consistency of institution's view, not objective provenance</td>
+                    <td>Recomputation of proofs, signature chain checks, and deterministic UID root confirmations</td>
+                </tr>
+                <tr>
+                    <td><strong>Settlement</strong></td>
+                    <td>Settlement can always be netted</td>
+                    <td>Unique assets cannot cancel against one another by arithmetic offset</td>
+                    <td>Atomic settlement for unique objects and explicit deterministic netting contracts for partitioned units</td>
+                </tr>
+                <tr>
+                    <td><strong>Compliance</strong></td>
+                    <td>Compliance satisfied by internal reporting</td>
+                    <td>Internal reporting lacks externally verifiable linkage to cryptographic state</td>
+                    <td>Cryptographically signed attestations linked to UID roots and state commitments</td>
+                </tr>
+                <tr>
+                    <td><strong>Auditability</strong></td>
+                    <td>Auditability equals ledger exports</td>
+                    <td>Exports cannot prove truth of origin</td>
+                    <td>Public proof verification, Merkle continuity, and reconstructible derivation paths</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Technical Architecture Overview</h2>
+        
+        <h3>UID.Final Derivation Pipeline</h3>
+        <p>Identity derivation from sealed entropy ensures no institutional control, no forkability, and absolute traceability:</p>
+        
+        <div class="code-block">Input: entropy_source, auxiliary_entropy, breath_seed, analog_seed
+Concatenate: all inputs in canonical ordering
+Compute: argon_intermediate = Argon2id(separator, memory_size, iterations, parallelism, combined_entropy)
+Compute: csb_root = SHA3-512(argon_intermediate)
+Compute: uid_binary = SHA3-256(csb_root)
+Compute: glyph = Base36Encode(uid_binary)
+Output: glyph and uid_binary for signing operations</div>
+
+        <div class="highlight-box">
+            <strong>Immutable Parameters:</strong>
+            Argon2id parameters (memory_size, iterations, parallelism) and Base36 alphabet are fixed and immutable. Any deviation breaks provenance consistency.
+        </div>
+
+        <h3>Canonical CLAIM_PACKET Structure</h3>
+        <p>The CLAIM_PACKET is identical across all transmission rails (BLE, NFC, QR, IR, RAW, ETH). No optional fields, no rail-specific reorderings:</p>
+
+        <table class="comparison-table" style="margin-top: 1rem;">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Size</th>
+                    <th>Format</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Version field</td><td>2 bytes</td><td>Big-endian</td></tr>
+                <tr><td>Rail identifier</td><td>2 bytes</td><td>Big-endian</td></tr>
+                <tr><td>Timestamp</td><td>8 bytes</td><td>Big-endian</td></tr>
+                <tr><td>UID hash root</td><td>32 bytes</td><td>Binary</td></tr>
+                <tr><td>CSB root</td><td>64 bytes</td><td>Binary</td></tr>
+                <tr><td>Signature block</td><td>512+ bytes</td><td>SPHINCS SHAKE mode</td></tr>
+                <tr><td>Checksum block</td><td>64 bytes</td><td>SMA-512 break3</td></tr>
+                <tr><td>Termination field</td><td>2 bytes</td><td>Binary</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Accounting Framework: Merkle Aggregation</h2>
+        
+        <p>Unique cryptographic assets cannot be represented as continuous decimal balances. Holdings must be itemized and aggregated via Merkle trees:</p>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Aggregation Procedure</h3>
+                <ol>
+                    <li>List all UID objects held</li>
+                    <li>Derive hash for each UID object using SHA3</li>
+                    <li>Sort hashes in canonical lexical order</li>
+                    <li>Build Merkle tree</li>
+                    <li>Record Merkle root as account state</li>
+                    <li>Publish Merkle root periodically or per event</li>
+                    <li>Verifiers recompute tree and confirm root matches published state</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>Fractionalization Procedure</h3>
+                <ol>
+                    <li>Define original UID</li>
+                    <li>Define partition count</li>
+                    <li>Compute partition roots using deterministic seed anchored to original UID</li>
+                    <li>Each unit is a deterministic child with own signature path</li>
+                    <li>Reverse aggregation uses Merkle recomposition</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Operational Guidance for Treasury Teams</h2>
+
+        <h3>Standard Wire Transfer vs. Digital Lien Instrument</h3>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Aspect</th>
+                    <th>Standard Wire (UCC Article 4A)</th>
+                    <th>Digital Lien (UCC Article 8/12)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Settlement Mechanism</strong></td>
+                    <td>Credit push of fiat funds from originator's bank</td>
+                    <td>Transfer of entitlement via blockchain registration</td>
+                </tr>
+                <tr>
+                    <td><strong>What Settles</strong></td>
+                    <td>Movement of money</td>
+                    <td>Transfer of right to claim</td>
+                </tr>
+                <tr>
+                    <td><strong>Originator Action</strong></td>
+                    <td>Must initiate payment order</td>
+                    <td>Role complete upon instrument transfer</td>
+                </tr>
+                <tr>
+                    <td><strong>Receiving Bank Action</strong></td>
+                    <td>Credit account upon receiving funds</td>
+                    <td>Credit account upon verifying transfer event</td>
+                </tr>
+                <tr>
+                    <td><strong>Verification Method</strong></td>
+                    <td>SWIFT/Fedwire confirmation</td>
+                    <td>Blockchain event verification (FedwireSent emission)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="highlight-box" style="margin-top: 2rem;">
+            <strong>Required Actions for Receiving Bank:</strong>
+            <ol style="margin-top: 0.5rem;">
+                <li>Identify the transaction using provided UID and blockchain explorer link</li>
+                <li>Verify the FedwireSent event was emitted and recorded on distributed ledger</li>
+                <li>Post credit to beneficiary's account based on verified transfer</li>
+                <li>Record transaction as "transfer of digital security" or "CER" (not incoming wire)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Compliance & Governance</h2>
+        
+        <h3>Compliance Primitives</h3>
+        <p>Compliance is embedded cryptographically through signed attestations that reference UID roots. All compliance events become verifiable state transitions. Optional zero-knowledge proofs enable compliance confirmation without exposing sensitive data.</p>
+
+        <h3>Governance Framework</h3>
+        <p>Governance events are deterministic state transitions executed as signed instructions validated by multi-party thresholds. Every governance action creates a new immutable provenance entry.</p>
+
+        <h3>Recovery Mechanisms</h3>
+        <p>Recovery uses threshold key reconstruction and time-locked deterministic reconstitution paths. Each migration event is anchored to prior key material through signed migration, becoming a new provenance entry.</p>
+    </div>
+
+    <div class="download-section">
+        <h2 style="margin-bottom: 1rem;">Complete Technical Documentation</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">Comprehensive White Paper for Banking Executives</p>
+        <p style="font-size: 0.95rem; color: #e0e0e0;">Includes: Legal frameworks, technical specifications, operational procedures, compliance primitives, settlement workflows, and regulatory compliance matrices</p>
+        <a href="#" class="download-button" onclick="alert('Whitepaper available as separate DOCX file'); return false;">Download Complete White Paper (DOCX)</a>
+    </div>
+
+    <div class="section">
+        <h2>Certificate of Authenticity: Independent Verification</h2>
+        <p>Each settlement generates an independently verifiable Certificate of Authenticity containing:</p>
+        <ul>
+            <li>Transaction hash and block number</li>
+            <li>Unique Identifier (UID)</li>
+            <li>Settlement amount and beneficiary address</li>
+            <li>Timestamp and contract metadata</li>
+            <li>Cryptographic proofs of finality</li>
+        </ul>
+        <p style="margin-top: 1rem;">Verification complies with UK eIDAS, Electronic Trade Documents Act 2023, and Bank of England operational guidance on digital settlement evidence.</p>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p><strong>FLAME Protocol</strong> — Formal Ledger for Atomic & Mandatory Execution</p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Deployed October 15, 2025 | Ethereum Mainnet</p>
+    <p style="margin-top: 1rem; font-size: 0.85rem;">© 2025 C-YESS.org | All Rights Reserved</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #c9a55c;">This documentation describes operational financial infrastructure for licensed institutions only.</p>
+</div>
+
+</body>
+</html>
